@@ -810,9 +810,14 @@ export const OPERATORS = {
     // longer reach since Home Assistant 2022.7) create the same sensors, uptime included (a boot date).
     legacy: { rate_down: /_currently_used_download_bandwidth$/, rate_up: /_currently_used_upload_bandwidth$/, boot: /_uptime$/ },
     // The "Bouygues Bbox" integration (hass-bbox2, custom, config flow) shares the `bbox` domain but registers a
-    // device and its entities. Its sensors have hardcoded English names and no translation key: they are matched by
-    // entity-id suffix (`ids`, only for the box's own entities without a key); its Wi-Fi switches have keys.
-    keys: { wifi: "wifi" },
+    // device and its entities. Since 1.6.0 they have translation keys (`keys`). Before, the sensors had
+    // hardcoded English names and no key: they are matched by entity-id suffix (`ids`, only for the box's own entities
+    // without a key).
+    keys: {
+      rate_down: "download_speed", rate_up: "upload_speed", boot: "uptime",
+      ip: "ip_address", ip6: "ipv6_address", wan: "link_status",
+      reboot: "restart", missed: "voip_missed_calls", wifi: "wifi",
+    },
     ids: {
       rate_down: /^sensor\..+_download_speed$/, rate_up: /^sensor\..+_upload_speed$/, boot: /^sensor\..+_uptime$/,
       ip: /^sensor\..+_ip_address$/, ip6: /^sensor\..+_ipv6_address$/, wan: /^binary_sensor\..+_link_status$/,
